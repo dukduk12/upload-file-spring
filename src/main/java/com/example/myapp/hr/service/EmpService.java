@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.myapp.hr.dao.IEmpRepository;
 import com.example.myapp.hr.model.Emp;
@@ -13,6 +15,7 @@ import com.example.myapp.hr.model.Emp;
 public class EmpService implements IEmpService {
 
 	@Autowired
+	@Qualifier("IEmpRepository")
 	IEmpRepository empRepository;
 	
 	@Override
@@ -45,7 +48,7 @@ public class EmpService implements IEmpService {
 	}
 
 	@Override
-	
+	@Transactional("transactionManager")
 	public int deleteEmp(int empid, String email) {
 		empRepository.deleteJobHistory(empid);
 		return empRepository.deleteEmp(empid, email);
